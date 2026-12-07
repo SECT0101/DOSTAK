@@ -1,0 +1,20 @@
+Building DOS TAK (on a Linux PC)
+
+Needs: Open Watcom v2, a Watt-32 checkout (github.com/gvanem/Watt-32),
+a BearSSL checkout, Python 3, mono and DOSBox-X (Watt-32 generates its
+error tables with a small DOS program). Then:
+
+  sh build/build_all.sh /path/to/openwatcom /path/to/Watt-32 /path/to/BearSSL OUT
+
+build_all.sh runs patch_watt32.py (picks the Watt-32 features DOS TAK
+uses), patch_bearssl.py (two small changes so BearSSL compiles with
+Open Watcom) and patch_bearssl_eku.py (accepts server certificates that
+mark Extended Key Usage critical; needs mono to run BearSSL's T0Comp),
+builds both Watt-32 libraries, then DOSTAK16.EXE (build16.sh) and
+DOSTAK.EXE (build32.sh). With Open Watcom installed in /opt/watcom the
+result is byte-for-byte the same as the released EXEs (Watt-32 records
+the compiler's include folder in the program).
+
+test/ has the tools used to test in DOSBox-X: a mock TAK Server (plain
+and TLS), a synthetic map tile server, a GPS + KISS TNC simulator on the
+emulated COM ports, and a text-screen renderer.

@@ -1,0 +1,6 @@
+# build output (the EXEs in the repo root are the release builds)
+out/
+*.obj
+*.map
+*.MAP
+*.err

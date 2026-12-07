@@ -1,0 +1,4 @@
+*.EXE binary
+*.png binary
+*.TXT text eol=crlf
+*.CFG text eol=crlf
